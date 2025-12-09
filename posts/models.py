@@ -34,4 +34,9 @@ class Post(models.Model):
     def __str__(self):
         return self.title
 
+class Tag(models.Model):
+    name = models.CharField(max_length=100)
+    created_at = models.DateTimeField(auto_now_add=True)
 
+    def _str_(self):
+        return self.name  
