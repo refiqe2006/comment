@@ -102,10 +102,39 @@
 		<!--Divider-->
 		<hr class="border-b-2 border-gray-400 mb-8 mx-4">
 
-	
+	{% for comment in comments %}
+		<p>
+			<strong>{{comment.user.username}}</strong><br>
+			{{comment.content}}<br>
+			<small>{{comment.created_at}}</small>
+		</p>
+
+		{%empty %}
+		<p>Hec bir serh yoxdur</p>
+
+		{%endfor %}
+
+		{% if user.is_authenticated %}
+		<form method="post">
+			{%csrf_token%}
+			<textarea name="content" required placeholder="Serh yazin..."></textarea><br>
+			<button type="submit">Gonder</button>
+		</form>
+
+		{% else %}
+
+		<p>Qeydiyyatdan kecin</p>
+
+		{% endif %}
+
+
+
 
 	</div>
 	<!--/container-->
+
+	</div>
+	<!--/container-->  
 
 	
 
